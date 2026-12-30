@@ -51,6 +51,7 @@ _PLACEHOLDER: dict[str, str] = {
 
 # ── Pydantic schemas ──────────────────────────────────────────────────────────
 
+
 class NerRequest(BaseModel):
     """Text submitted by the backend before an external LLM request."""
 
@@ -86,7 +87,9 @@ class RedactedSpan(BaseModel):
 class AnonymizeRequest(BaseModel):
     """Request body for the anonymization endpoint."""
 
-    text: str = Field(max_length=200_000, description="Legal document text to anonymize.")
+    text: str = Field(
+        max_length=200_000, description="Legal document text to anonymize."
+    )
     minor_protection: bool = Field(
         default=False,
         description="Lower detection threshold to maximally protect minor identities.",
@@ -107,6 +110,7 @@ class AnonymizeResponse(BaseModel):
 
 # ── Model loader ──────────────────────────────────────────────────────────────
 
+
 @lru_cache(maxsize=1)
 def _get_ner_pipeline():
     """Load the configured model once; inference never calls a hosted API."""
@@ -124,15 +128,20 @@ def _get_ner_pipeline():
 
 # ── Core detection helpers ────────────────────────────────────────────────────
 
+
 def _detect_regex_entities(text: str) -> list[DetectedEntity]:
     """Detect phone and email entities via regex (no model required)."""
     entities: list[DetectedEntity] = []
     for m in _PHONE_RE.finditer(text):
         val = m.group().strip()
         if val:
-            entities.append(DetectedEntity(value=val, type="PHONE", start=m.start(), end=m.end()))
+            entities.append(
+                DetectedEntity(value=val, type="PHONE", start=m.start(), end=m.end())
+            )
     for m in _EMAIL_RE.finditer(text):
-        entities.append(DetectedEntity(value=m.group(), type="EMAIL", start=m.start(), end=m.end()))
+        entities.append(
+            DetectedEntity(value=m.group(), type="EMAIL", start=m.start(), end=m.end())
+        )
     return entities
 
 
@@ -167,11 +176,15 @@ def detect_sensitive_entities(
             if entity_type is None or score < threshold or start is None or end is None:
                 continue
 
-            value = text[int(start):int(end)].strip()
+            value = text[int(start) : int(end)].strip()
             key = (value.casefold(), entity_type)
             if value and key not in seen:
                 seen.add(key)
-                detected.append(DetectedEntity(value=value, type=entity_type, start=int(start), end=int(end)))
+                detected.append(
+                    DetectedEntity(
+                        value=value, type=entity_type, start=int(start), end=int(end)
+                    )
+                )
     except Exception as e:
         logger.warning("NER model inference failed, falling back to regex-only: %s", e)
 
@@ -207,7 +220,9 @@ def anonymize_document(
     entities = detect_sensitive_entities(text, minor_protection)
 
     # Filter by requested types
-    active_types = {t.upper() for t in entity_types} if entity_types else set(_PLACEHOLDER)
+    active_types = (
+        {t.upper() for t in entity_types} if entity_types else set(_PLACEHOLDER)
+    )
     entities = [e for e in entities if e.type in active_types]
 
     # Sort by (start, -end) so overlapping spans are handled deterministically
@@ -227,7 +242,7 @@ def anonymize_document(
 
     for ent in reversed(deduped):
         placeholder = _PLACEHOLDER.get(ent.type, "[REDACTED]")
-        original_slice = result[ent.start:ent.end]
+        original_slice = result[ent.start : ent.end]
         if not original_slice.strip():
             continue
         result = result[: ent.start] + placeholder + result[ent.end :]
@@ -252,6 +267,7 @@ def anonymize_document(
 
 
 # ── API endpoints ─────────────────────────────────────────────────────────────
+
 
 @router.post("/entities", response_model=NerResponse)
 def find_pii_entities(request: NerRequest) -> NerResponse:
@@ -281,4 +297,3 @@ def anonymize_legal_document(request: AnonymizeRequest) -> AnonymizeResponse:
         minor_protection=request.minor_protection,
         entity_types=request.entity_types,
     )
-

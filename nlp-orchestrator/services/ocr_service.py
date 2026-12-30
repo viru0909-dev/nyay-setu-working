@@ -69,3 +69,14 @@ def run_ocr(file_bytes: bytes, content_type: str, filename: str) -> dict:
         doc_type = "image"
     elif ct == SUPPORTED_PDF_TYPE:
         text = _extract_from_pdf(file_bytes)
+        doc_type = "pdf"
+    else:
+        raise ValueError(f"Unsupported file type: {content_type}")
+
+    return {
+        "text": text,
+        "word_count": len(text.split()),
+        "char_count": len(text),
+        "doc_type": doc_type,
+        "filename": filename,
+    }
