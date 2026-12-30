@@ -385,26 +385,26 @@ For environment variables, copy `.env.example` to `.env` and fill in your values
 ### API Documentation & Integration
 | Document | Description |
 |---|---|
-| [OpenAPI/Swagger Spec](./openapi.yaml) | Complete API specification in OpenAPI 3.0 format |
+| [OpenAPI/Swagger Spec](./api/openapi.yaml) | Complete API specification in OpenAPI 3.0 format |
 | [API Testing Guide](./docs/API_TESTING_GUIDE.md) | Comprehensive guide for testing APIs with Postman, cURL, Python, JavaScript |
 | [API Endpoints Reference](./docs/API_ENDPOINTS_COMPREHENSIVE.md) | Detailed documentation of all 100+ endpoints with request/response schemas |
 | [API Quick Reference](./docs/API_QUICK_REFERENCE.md) | Quick lookup table for endpoints by user role and service |
 | [API Integration Checklist](./docs/API_INTEGRATION_CHECKLIST.md) | Step-by-step checklist for integrating APIs into applications |
-| [Postman Collection](./Nyay_Setu_API_Collection.postman_collection.json) | Ready-to-import Postman collection with all endpoints and examples |
+| [Postman Collection](./api/Nyay_Setu_API_Collection.postman_collection.json) | Ready-to-import Postman collection with all endpoints and examples |
 
 ### Additional Resources
 | Document | Description |
 |---|---|
 | [AI Integration Guide](./docs/AI_INTEGRATION_GUIDE.md) | Groq API and NLP orchestrator technical deep-dive |
 | [API Documentation](./docs/SYSTEM_DOCUMENTATION.md) | All REST endpoints with request and response specifications |
-| [Postman Collection](./postman_collection.json) | Postman collection (v2.1) for testing Spring Boot & Python APIs |
+| [Postman Collection](./api/postman_collection.json) | Postman collection (v2.1) for testing Spring Boot & Python APIs |
 | [OpenAPI Specification](./docs/openapi.yaml) | OpenAPI 3.0 YAML spec for all endpoints |
 | [Contributing Guidelines](./docs/CONTRIBUTING.md) | Branching strategy, commit conventions, and PR workflow |
 
 ### API Testing
 
 To easily test the backend APIs:
-1. **Import the Postman Collection**: Import the `postman_collection.json` file located in the project root into Postman.
+1. **Import the Postman Collection**: Import the `api/postman_collection.json` file into Postman.
 2. **Configure Environment Variables**:
    - `baseUrl`: Set to `http://localhost:8080` (Spring Boot backend)
    - `nlpUrl`: Set to `http://localhost:8001` (Python services)

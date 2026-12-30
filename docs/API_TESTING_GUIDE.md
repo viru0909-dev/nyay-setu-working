@@ -210,7 +210,7 @@ curl -X POST http://localhost:8080/api/v1/auth/refresh \
 
 1. **Import Collection**
    - Open Postman
-   - Click "Import" → Select `Nyay_Setu_API_Collection.postman_collection.json`
+   - Click "Import" → Select `api/Nyay_Setu_API_Collection.postman_collection.json`
    - Collection is automatically imported with all endpoints
 
 2. **Create Environment**
@@ -276,7 +276,7 @@ curl -X POST http://localhost:8080/api/v1/auth/refresh \
 npm install -g newman
 
 # Run collection with environment
-newman run Nyay_Setu_API_Collection.postman_collection.json \
+newman run api/Nyay_Setu_API_Collection.postman_collection.json \
   -e postman_environment.json \
   --reporter cli
 ```
@@ -284,7 +284,7 @@ newman run Nyay_Setu_API_Collection.postman_collection.json \
 #### Generate Test Results
 ```bash
 # Output JSON report
-newman run Nyay_Setu_API_Collection.postman_collection.json \
+newman run api/Nyay_Setu_API_Collection.postman_collection.json \
   -e postman_environment.json \
   --reporter json --reporter-json-export results.json
 ```
@@ -1004,8 +1004,8 @@ except Exception as e:
 
 ## Additional Resources
 
-- **OpenAPI Documentation:** See `openapi.yaml`
-- **Postman Collection:** Import `Nyay_Setu_API_Collection.postman_collection.json`
+- **OpenAPI Documentation:** See `api/openapi.yaml`
+- **Postman Collection:** Import `api/Nyay_Setu_API_Collection.postman_collection.json`
 - **API Quick Reference:** See `API_QUICK_REFERENCE.md`
 - **Full Endpoint List:** See `API_ENDPOINTS_COMPREHENSIVE.md`
 - **Contributing Guide:** See `CONTRIBUTING.md`

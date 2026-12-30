@@ -103,6 +103,7 @@ coverage/
 nlp-orchestrator/.env
 
 *.json
+!api/*.json
 !backend/nyaysetu-backend/src/main/resources/schema/*.json
 input_videos/
 output_frames/

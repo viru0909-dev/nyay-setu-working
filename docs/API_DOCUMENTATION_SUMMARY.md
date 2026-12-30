@@ -19,7 +19,7 @@ The Nyay Setu project now includes **comprehensive API documentation** covering 
 
 **Best for:** New developers getting started
 
-### 2. **openapi.yaml**
+### 2. **api/openapi.yaml**
 **Purpose:** Complete API specification in OpenAPI 3.0 format
 - All endpoints documented with request/response schemas
 - Parameter documentation
@@ -74,7 +74,7 @@ The Nyay Setu project now includes **comprehensive API documentation** covering 
 
 **Best for:** Planning API integration work
 
-### 7. **Nyay_Setu_API_Collection.postman_collection.json**
+### 7. **api/Nyay_Setu_API_Collection.postman_collection.json**
 **Purpose:** Ready-to-use Postman collection
 - All endpoints pre-configured
 - Authentication flow automation
@@ -98,8 +98,8 @@ The Nyay Setu project now includes **comprehensive API documentation** covering 
 | **Use the API in my code** | Testing Guide (Code Examples) | [API_TESTING_GUIDE.md](API_TESTING_GUIDE.md#testing-with-code) |
 | **Understand API architecture** | Quick Reference | [API_QUICK_REFERENCE.md](API_QUICK_REFERENCE.md) |
 | **Plan feature integration** | Integration Checklist | [API_INTEGRATION_CHECKLIST.md](API_INTEGRATION_CHECKLIST.md) |
-| **View API spec in Swagger** | OpenAPI Spec | [openapi.yaml](../openapi.yaml) |
-| **Test APIs interactively** | Postman Collection | [Nyay_Setu_API_Collection.postman_collection.json](../Nyay_Setu_API_Collection.postman_collection.json) |
+| **View API spec in Swagger** | OpenAPI Spec | [openapi.yaml](../api/openapi.yaml) |
+| **Test APIs interactively** | Postman Collection | [Nyay_Setu_API_Collection.postman_collection.json](../api/Nyay_Setu_API_Collection.postman_collection.json) |
 
 ---
 
@@ -119,13 +119,13 @@ The Nyay Setu project now includes **comprehensive API documentation** covering 
 
 ### Path 3: QA/Tester (Testing APIs)
 1. Watch Postman tutorial in [API_TESTING_GUIDE.md](API_TESTING_GUIDE.md)
-2. Import collection from [Nyay_Setu_API_Collection.postman_collection.json](../Nyay_Setu_API_Collection.postman_collection.json)
+2. Import collection from [Nyay_Setu_API_Collection.postman_collection.json](../api/Nyay_Setu_API_Collection.postman_collection.json)
 3. Run tests and check responses
 4. Review error scenarios in [API_TESTING_GUIDE.md](API_TESTING_GUIDE.md#troubleshooting)
 
 ### Path 4: Backend Developer (Understanding APIs)
 1. Review architecture in [API_QUICK_REFERENCE.md](API_QUICK_REFERENCE.md)
-2. Study OpenAPI spec: [openapi.yaml](../openapi.yaml)
+2. Study OpenAPI spec: [openapi.yaml](../api/openapi.yaml)
 3. Reference endpoint details in [API_ENDPOINTS_COMPREHENSIVE.md](API_ENDPOINTS_COMPREHENSIVE.md)
 4. Check implementation patterns in [API_TESTING_GUIDE.md](API_TESTING_GUIDE.md#testing-with-code)
 
@@ -197,7 +197,7 @@ The Nyay Setu project now includes **comprehensive API documentation** covering 
 ```bash
 # View in Swagger Editor
 Visit https://editor.swagger.io
-Upload openapi.yaml file
+Upload api/openapi.yaml file
 ```
 
 ### Postman Collection
@@ -205,7 +205,7 @@ Upload openapi.yaml file
 # Import into Postman
 1. Open Postman
 2. Click "Import"
-3. Select Nyay_Setu_API_Collection.postman_collection.json
+3. Select api/Nyay_Setu_API_Collection.postman_collection.json
 4. Click "Login" request and send
 5. All other requests ready to use
 ```
@@ -246,7 +246,7 @@ Follow the checklist:
 
 ### Advanced
 1. Study [API_ENDPOINTS_COMPREHENSIVE.md](API_ENDPOINTS_COMPREHENSIVE.md) deeply
-2. Review [openapi.yaml](../openapi.yaml) structure
+2. Review [openapi.yaml](../api/openapi.yaml) structure
 3. Implement error handling
 4. Optimize performance
 
@@ -299,11 +299,11 @@ Follow the checklist:
 ### Documentation Support
 - Check [API_TESTING_GUIDE.md](API_TESTING_GUIDE.md#troubleshooting)
 - Review [API_QUICK_REFERENCE.md](API_QUICK_REFERENCE.md)
-- Check error codes in [openapi.yaml](../openapi.yaml)
+- Check error codes in [openapi.yaml](../api/openapi.yaml)
 
 ### Contribution
 - Update documentation when adding endpoints
-- Keep [openapi.yaml](../openapi.yaml) in sync
+- Keep [openapi.yaml](../api/openapi.yaml) in sync
 - Update Postman collection with new endpoints
 - Test all examples in guides
 
@@ -327,12 +327,12 @@ Follow the checklist:
 ## 📋 File Checklist
 
 - ✅ [API_QUICKSTART.md](API_QUICKSTART.md)
-- ✅ [openapi.yaml](../openapi.yaml)
+- ✅ [openapi.yaml](../api/openapi.yaml)
 - ✅ [API_TESTING_GUIDE.md](API_TESTING_GUIDE.md)
 - ✅ [API_ENDPOINTS_COMPREHENSIVE.md](API_ENDPOINTS_COMPREHENSIVE.md)
 - ✅ [API_QUICK_REFERENCE.md](API_QUICK_REFERENCE.md)
 - ✅ [API_INTEGRATION_CHECKLIST.md](API_INTEGRATION_CHECKLIST.md)
-- ✅ [Nyay_Setu_API_Collection.postman_collection.json](../Nyay_Setu_API_Collection.postman_collection.json)
+- ✅ [Nyay_Setu_API_Collection.postman_collection.json](../api/Nyay_Setu_API_Collection.postman_collection.json)
 - ✅ [README.md](../README.md) - Updated
 
 ---

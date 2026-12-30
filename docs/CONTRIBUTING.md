@@ -920,7 +920,7 @@ If you're stuck and can't get help from the community:
 
 **Backend Developers:**
 - Review [Architecture Overview](./architecture/overview.md)
-- Study [openapi.yaml](../openapi.yaml)
+- Study [openapi.yaml](../api/openapi.yaml)
 - Check [API_ENDPOINTS_COMPREHENSIVE.md](./API_ENDPOINTS_COMPREHENSIVE.md)
 
 **Frontend Developers:**
