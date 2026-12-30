@@ -83,6 +83,7 @@ Native WebRTC-based video conferencing integrated directly into the case timelin
 **Secure Authentication**
 JWT-based stateless authentication with Spring Security, role-based access control, and multi-layer request filtering.
 
+
 <hr/>
 
 ## Tech Stack
