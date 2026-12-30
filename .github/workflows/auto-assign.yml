@@ -83,5 +83,5 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: issue.number,
-              body: `Hi @${commenter}, this issue has been successfully assigned to you! 🎉\n\nMake sure to read our [Contributing Guidelines](CONTRIBUTING.md) and submit your PR within the GSSoC timeframe. Happy coding! 🚀`
+              body: `Hi @${commenter}, this issue has been successfully assigned to you! 🎉\n\nMake sure to read our [Contributing Guidelines](https://github.com/viru0909-dev/nyay-setu-working/blob/main/docs/CONTRIBUTING.md) and submit your PR within the GSSoC timeframe. Happy coding! 🚀`
             });
