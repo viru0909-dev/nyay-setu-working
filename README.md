@@ -140,7 +140,9 @@ nyay-setu-working/
 ├── docs/                            # Project documentation
 │   ├── architecture/                # Architecture and system design docs
 │   ├── setup.md                     # Setup and installation guide
-│   └── additional-guides/           # Supporting documentation
+│   ├── CONTRIBUTING.md              # Contribution guidelines
+│   ├── SYSTEM_DOCUMENTATION.md      # API and system documentation
+│   └── ...                          # All other markdown guides and references
 │
 ├── assets/                          # README banners, screenshots, and assets
 │
@@ -148,10 +150,8 @@ nyay-setu-working/
 │   ├── workflows/                   # CI/CD GitHub Actions workflows
 │   └── ISSUE_TEMPLATE/              # GitHub issue templates
 │
-├── CONTRIBUTING.md                  # Contribution guidelines
 ├── README.md                        # Main project documentation
-├── LICENSE                          # Open-source license
-└── SYSTEM_DOCUMENTATION.md          # API and system documentation
+└── LICENSE                          # Open-source license
 ```
 
 ### Directory Overview
@@ -378,7 +378,7 @@ For environment variables, copy `.env.example` to `.env` and fill in your values
 ### Getting Started
 | Document | Description |
 |---|---|
-| [API Quick Start](./API_QUICKSTART.md) | 5-minute introduction to APIs (start here!) |
+| [API Quick Start](./docs/API_QUICKSTART.md) | 5-minute introduction to APIs (start here!) |
 | [Setup Guide](./docs/setup.md) | Full database setup, environment variables, and Docker configuration |
 | [Architecture Overview](./docs/architecture/overview.md) | System design, component diagrams, and data flow |
 
@@ -386,20 +386,20 @@ For environment variables, copy `.env.example` to `.env` and fill in your values
 | Document | Description |
 |---|---|
 | [OpenAPI/Swagger Spec](./openapi.yaml) | Complete API specification in OpenAPI 3.0 format |
-| [API Testing Guide](./API_TESTING_GUIDE.md) | Comprehensive guide for testing APIs with Postman, cURL, Python, JavaScript |
-| [API Endpoints Reference](./API_ENDPOINTS_COMPREHENSIVE.md) | Detailed documentation of all 100+ endpoints with request/response schemas |
-| [API Quick Reference](./API_QUICK_REFERENCE.md) | Quick lookup table for endpoints by user role and service |
-| [API Integration Checklist](./API_INTEGRATION_CHECKLIST.md) | Step-by-step checklist for integrating APIs into applications |
+| [API Testing Guide](./docs/API_TESTING_GUIDE.md) | Comprehensive guide for testing APIs with Postman, cURL, Python, JavaScript |
+| [API Endpoints Reference](./docs/API_ENDPOINTS_COMPREHENSIVE.md) | Detailed documentation of all 100+ endpoints with request/response schemas |
+| [API Quick Reference](./docs/API_QUICK_REFERENCE.md) | Quick lookup table for endpoints by user role and service |
+| [API Integration Checklist](./docs/API_INTEGRATION_CHECKLIST.md) | Step-by-step checklist for integrating APIs into applications |
 | [Postman Collection](./Nyay_Setu_API_Collection.postman_collection.json) | Ready-to-import Postman collection with all endpoints and examples |
 
 ### Additional Resources
 | Document | Description |
 |---|---|
-| [AI Integration Guide](./AI_INTEGRATION_GUIDE.md) | Groq API and NLP orchestrator technical deep-dive |
-| [API Documentation](./SYSTEM_DOCUMENTATION.md) | All REST endpoints with request and response specifications |
+| [AI Integration Guide](./docs/AI_INTEGRATION_GUIDE.md) | Groq API and NLP orchestrator technical deep-dive |
+| [API Documentation](./docs/SYSTEM_DOCUMENTATION.md) | All REST endpoints with request and response specifications |
 | [Postman Collection](./postman_collection.json) | Postman collection (v2.1) for testing Spring Boot & Python APIs |
 | [OpenAPI Specification](./docs/openapi.yaml) | OpenAPI 3.0 YAML spec for all endpoints |
-| [Contributing Guidelines](./CONTRIBUTING.md) | Branching strategy, commit conventions, and PR workflow |
+| [Contributing Guidelines](./docs/CONTRIBUTING.md) | Branching strategy, commit conventions, and PR workflow |
 
 ### API Testing
 
@@ -422,7 +422,7 @@ This project is part of **GSSoC (GirlScript Summer of Code) 2026**. Contribution
 
 | Requirement | Details |
 |---|---|
-| Read the guidelines | Review [CONTRIBUTING.md](./CONTRIBUTING.md) for our branching and commit conventions |
+| Read the guidelines | Review [CONTRIBUTING.md](./docs/CONTRIBUTING.md) for our branching and commit conventions |
 | Link an issue | Every PR must reference the issue it closes (`Closes #123`) |
 | Include visuals | UI-affecting PRs must include screenshots or a screen recording |
 | Sync with main | Rebase or merge `main` into your branch before requesting review |

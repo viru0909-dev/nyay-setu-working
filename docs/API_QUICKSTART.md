@@ -266,7 +266,7 @@ docker-compose ps
 - **Full Testing Guide** → [API_TESTING_GUIDE.md](API_TESTING_GUIDE.md)
 - **All Endpoints** → [API_ENDPOINTS_COMPREHENSIVE.md](API_ENDPOINTS_COMPREHENSIVE.md)
 - **Quick Lookup** → [API_QUICK_REFERENCE.md](API_QUICK_REFERENCE.md)
-- **OpenAPI Spec** → [openapi.yaml](openapi.yaml)
+- **OpenAPI Spec** → [openapi.yaml](../openapi.yaml)
 - **Integration Checklist** → [API_INTEGRATION_CHECKLIST.md](API_INTEGRATION_CHECKLIST.md)
 
 ---

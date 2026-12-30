@@ -449,7 +449,7 @@ VITE_API_BASE_URL=<backend-url>
 
 - [AUTHENTICATION_IMPLEMENTATION.md](AUTHENTICATION_IMPLEMENTATION.md) - Detailed implementation guide
 - [API_DOCUMENTATION_SUMMARY.md](API_DOCUMENTATION_SUMMARY.md) - API reference
-- [README.md](README.md) - Project overview
+- [README.md](../README.md) - Project overview
 
 ---
 

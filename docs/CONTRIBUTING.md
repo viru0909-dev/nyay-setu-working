@@ -88,7 +88,7 @@ git remote add upstream https://github.com/viru0909-dev/nyay-setu-working.git
 ```
 
 ### 2. Set Up the Environment
-Refer to the [Setup Guide](./docs/setup.md) for detailed instructions on configuring the PostgreSQL database, Spring Boot backend, FastAPI NLP orchestrator, and React frontend.
+Refer to the [Setup Guide](./setup.md) for detailed instructions on configuring the PostgreSQL database, Spring Boot backend, FastAPI NLP orchestrator, and React frontend.
 
 ### 3. Create a Branch
 Always create a new branch for your work. Use descriptive names like `feat/login-ui`, `fix/navbar-bug`, or `docs/api-update`.
@@ -228,7 +228,7 @@ APP_ENV=development
 >
 > Violating this rule can compromise real user data on the production platform.
 
-Refer to [Setup Guide](./docs/setup.md) for detailed configuration.
+Refer to [Setup Guide](./setup.md) for detailed configuration.
 
 <hr/>
 
@@ -827,9 +827,9 @@ docker-compose logs -f --tail=100
 ### Resources
 
 **Before asking for help, check these resources:**
-1. [README.md](README.md) - Project overview and quick start
-2. [Setup Guide](./docs/setup.md) - Detailed setup instructions
-3. [Architecture Overview](./docs/architecture/overview.md) - System design
+1. [README.md](../README.md) - Project overview and quick start
+2. [Setup Guide](./setup.md) - Detailed setup instructions
+3. [Architecture Overview](./architecture/overview.md) - System design
 4. [API Documentation](./API_TESTING_GUIDE.md) - API reference and examples
 5. [Existing Issues](https://github.com/viru0909-dev/nyay-setu-working/issues) - Search for similar problems
 6. [Project Discussions](https://github.com/viru0909-dev/nyay-setu-working/discussions) - Common questions
@@ -919,8 +919,8 @@ If you're stuck and can't get help from the community:
 - Join community discussions
 
 **Backend Developers:**
-- Review [Architecture Overview](./docs/architecture/overview.md)
-- Study [openapi.yaml](./openapi.yaml)
+- Review [Architecture Overview](./architecture/overview.md)
+- Study [openapi.yaml](../openapi.yaml)
 - Check [API_ENDPOINTS_COMPREHENSIVE.md](./API_ENDPOINTS_COMPREHENSIVE.md)
 
 **Frontend Developers:**
@@ -929,12 +929,12 @@ If you're stuck and can't get help from the community:
 - Study Tailwind CSS patterns used
 
 **DevOps/Infrastructure:**
-- Review [docker-compose.yml](./docker-compose.yml)
-- Check [.github/workflows/](./.github/workflows/)
+- Review [docker-compose.yml](../docker-compose.yml)
+- Check [.github/workflows/](../.github/workflows/)
 - Review deployment configuration
 
 **Documentation:**
-- Check existing docs in [docs/](./docs/)
+- Check existing docs in [docs/](./)
 - Review API documentation in [API_*.md](./API_QUICKSTART.md)
 - Help improve clarity and examples
 
@@ -979,7 +979,7 @@ We especially appreciate contributions in these areas:
 
 ## License
 
-By contributing to Nyay Setu, you agree that your contributions will be licensed under its open-source license. See [LICENSE](./LICENSE) for details.
+By contributing to Nyay Setu, you agree that your contributions will be licensed under its open-source license. See [LICENSE](../LICENSE) for details.
 
 <hr/>
 
