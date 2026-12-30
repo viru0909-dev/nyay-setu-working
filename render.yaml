@@ -27,16 +27,16 @@ services:
       - key: GROQ_API_KEY
         sync: false
       - key: CORS_ALLOWED_ORIGINS
-        value: https://nyay-setu-frontend.vercel.app # Replace with actual Vercel URL
+        value: https://nyaysetu-lovat.vercel.app
       - key: FRONTEND_URL
-        value: https://nyay-setu-frontend.vercel.app
+        value: https://nyaysetu-lovat.vercel.app
 
   - type: web
     name: nlp-orchestrator
     env: docker
     dockerContext: nlp-orchestrator
     dockerfilePath: nlp-orchestrator/Dockerfile
-    plan: starter
+    plan: free
     envVars:
       - key: FRONTEND_ORIGIN
         value: https://nyaysetu-lovat.vercel.app
