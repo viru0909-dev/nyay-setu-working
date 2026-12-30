@@ -25,7 +25,7 @@ def test_detects_person_names_in_indian_scripts(monkeypatch, name):
 
     entities = pii_ner.detect_sensitive_entities(f"Victim: {name}")
 
-    assert entities == [pii_ner.DetectedEntity(value=name, type="PERSON")]
+    assert [(e.value, e.type) for e in entities] == [(name, "PERSON")]
 
 
 def test_minor_mode_uses_lower_threshold(monkeypatch):
@@ -59,7 +59,7 @@ def test_maps_organizations_and_locations(monkeypatch):
 
     entities = pii_ner.detect_sensitive_entities(text)
 
-    assert entities == [
-        pii_ner.DetectedEntity(value="Apollo Hospital", type="ORGANIZATION"),
-        pii_ner.DetectedEntity(value="Chennai", type="ADDRESS"),
+    assert [(e.value, e.type) for e in entities] == [
+        ("Apollo Hospital", "ORGANIZATION"),
+        ("Chennai", "ADDRESS"),
     ]

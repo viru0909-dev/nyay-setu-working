@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Search, Scale, ShieldAlert, BookOpen, Loader2, Sparkles } from 'lucide-react';
-import { api } from '../../services/api';
+import api from '../../services/api';
 
 export default function SemanticSearchPage() {
     const [query, setQuery] = useState('');

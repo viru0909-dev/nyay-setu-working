@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ShieldCheck, Eye, Trash2, CheckCircle, AlertTriangle, Loader2, FileText, RefreshCw } from 'lucide-react';
-import { api } from '../../services/api';
+import api from '../../services/api';
 
 const ENTITY_COLORS = {
     PERSON: { bg: 'rgba(239,68,68,0.12)', border: 'rgba(239,68,68,0.4)', badge: '#ef4444', label: 'Name' },

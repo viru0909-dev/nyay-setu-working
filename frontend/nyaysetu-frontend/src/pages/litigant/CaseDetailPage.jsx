@@ -205,6 +205,19 @@ export default function CaseDetailPage() {
         ? (urgencyColors[caseData.urgency] || urgencyColors['NORMAL'])
         : urgencyColors['NORMAL'];
 
+    if (!caseData) {
+        return (
+            <ApiStateWrapper
+                loading={loading}
+                error={error}
+                isEmpty={!caseData}
+                onRetry={fetchCaseDetails}
+                emptyTitle={t('caseDiary.caseNotFound')}
+                emptyDescription="The case you're looking for could not be found or accessed."
+            />
+        );
+    }
+
     return (
         <ApiStateWrapper
             loading={loading}
