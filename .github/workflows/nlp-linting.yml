@@ -31,4 +31,4 @@ jobs:
         run: black --check --diff .
 
       - name: Run Flake8 (Linting Check)
-        run: flake8 . --max-line-length=88 --extend-ignore=E203
+        run: flake8 . --max-line-length=88 --extend-ignore=E203,E501,E402

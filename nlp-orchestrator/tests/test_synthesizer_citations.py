@@ -19,7 +19,7 @@ import json
 import pytest
 from unittest.mock import AsyncMock, patch
 
-import synthesizer
+import synthesizer  # noqa: F401
 from synthesizer import (
     synthesize_answers_structured,
     extract_cited_laws_from_markdown,

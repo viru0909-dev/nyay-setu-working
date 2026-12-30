@@ -18,10 +18,7 @@ from fastapi.testclient import TestClient
 # Import the functions/app we want to test
 from pii_ner import (
     _detect_regex_entities,
-    _PLACEHOLDER,
     anonymize_document,
-    AnonymizeRequest,
-    detect_sensitive_entities,
     router,
 )
 from fastapi import FastAPI
@@ -34,12 +31,20 @@ client = TestClient(test_app)
 
 # ── Regex entity detection ────────────────────────────────────────────────────
 
-@pytest.mark.parametrize("text,expected_type,fragment", [
-    ("Call us at 9876543210.", "PHONE", "9876543210"),
-    ("Mobile: +91 9123456789", "PHONE", "+91 9123456789"),
-    ("Email witness at rahul.sharma@nyaysetu.in for details.", "EMAIL", "rahul.sharma@nyaysetu.in"),
-    ("Fax: 022-4567-8901 for records.", "PHONE", "022-4567-8901"),
-])
+
+@pytest.mark.parametrize(
+    "text,expected_type,fragment",
+    [
+        ("Call us at 9876543210.", "PHONE", "9876543210"),
+        ("Mobile: +91 9123456789", "PHONE", "+91 9123456789"),
+        (
+            "Email witness at rahul.sharma@nyaysetu.in for details.",
+            "EMAIL",
+            "rahul.sharma@nyaysetu.in",
+        ),
+        ("Fax: 022-4567-8901 for records.", "PHONE", "022-4567-8901"),
+    ],
+)
 def test_detect_regex_entities(text: str, expected_type: str, fragment: str) -> None:
     entities = _detect_regex_entities(text)
     types = {e.type for e in entities}
@@ -58,6 +63,7 @@ def test_detect_regex_entities_no_match() -> None:
 
 # ── anonymize_document — core logic ──────────────────────────────────────────
 
+
 @patch("pii_ner._get_ner_pipeline")
 def test_anonymize_replaces_phone_and_email(mock_pipeline) -> None:
     """With no model entities, regex should still redact phone/email."""
@@ -75,7 +81,13 @@ def test_anonymize_replaces_phone_and_email(mock_pipeline) -> None:
 def test_anonymize_with_model_entities(mock_pipeline) -> None:
     """Model entities should also be replaced with correct placeholders."""
     mock_pipeline.return_value = lambda text: [
-        {"entity_group": "PER", "score": 0.95, "start": 8, "end": 22, "word": "Priya Sharma"},
+        {
+            "entity_group": "PER",
+            "score": 0.95,
+            "start": 8,
+            "end": 22,
+            "word": "Priya Sharma",
+        },
     ]
 
     text = "Witness Priya Sharma testified before the court."
@@ -136,14 +148,18 @@ def test_anonymize_model_failure_fallback(mock_pipeline) -> None:
 
 # ── HTTP endpoint tests ───────────────────────────────────────────────────────
 
+
 @patch("pii_ner._get_ner_pipeline")
 def test_http_anonymize_success(mock_pipeline) -> None:
     mock_pipeline.return_value = lambda text: []
 
-    resp = client.post("/internal/pii/anonymize", json={
-        "text": "Contact info: 9988776655 and info@court.in",
-        "minor_protection": False,
-    })
+    resp = client.post(
+        "/internal/pii/anonymize",
+        json={
+            "text": "Contact info: 9988776655 and info@court.in",
+            "minor_protection": False,
+        },
+    )
     assert resp.status_code == 200
     data = resp.json()
     assert "anonymized_text" in data
@@ -163,6 +179,8 @@ def test_http_entities_still_works(mock_pipeline) -> None:
     """The original /entities endpoint must remain functional."""
     mock_pipeline.return_value = lambda text: []
 
-    resp = client.post("/internal/pii/entities", json={"text": "The court is in order."})
+    resp = client.post(
+        "/internal/pii/entities", json={"text": "The court is in order."}
+    )
     assert resp.status_code == 200
     assert "entities" in resp.json()

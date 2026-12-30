@@ -9,27 +9,29 @@ from main import deep_research_pipeline
 
 
 @pytest.mark.asyncio
+@patch("main.convert_to_hinglish", new_callable=AsyncMock)
+@patch("main.set_cached_response")
+@patch("main.get_cached_response", return_value=None)
 @patch("main.build_kanoon_context", new_callable=AsyncMock)
-@patch("main.synthesize_answers", new_callable=AsyncMock)
-@patch("main.run_parallel_research", new_callable=AsyncMock)
-@patch("main.decompose_query", new_callable=AsyncMock)
+@patch("main.execute_with_fallback", new_callable=AsyncMock)
 async def test_deep_research_pipeline_flow(
-    mock_decompose,
-    mock_research,
-    mock_synthesize,
+    mock_execute_fallback,
     mock_kanoon,
+    mock_get_cached_response,
+    mock_set_cached_response,
+    mock_convert_to_hinglish,
 ):
-
-    mock_decompose.return_value = ["What is FIR?", "How to file FIR?"]
-
-    mock_research.return_value = [{"answer": "FIR means First Information Report"}]
-
-    mock_synthesize.return_value = "Final synthesized response"
+    mock_execute_fallback.return_value = {
+        "answer": "Final synthesized response",
+        "source": "groq",
+    }
 
     mock_kanoon.return_value = (
         "Mock kanoon context",
         [{"title": "Mock Case", "doc_id": "123"}],
     )
+
+    mock_convert_to_hinglish.return_value = "Mock hinglish summary"
 
     events = []
 
@@ -41,7 +43,9 @@ async def test_deep_research_pipeline_flow(
     joined_events = " ".join(events)
 
     assert "stage" in joined_events
+    assert "Final synthesized response" in joined_events
     assert "done" in joined_events
+    mock_execute_fallback.assert_awaited_once()
 
 
 @pytest.mark.asyncio

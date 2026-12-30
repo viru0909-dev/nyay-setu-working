@@ -39,7 +39,7 @@ def _estimate_skew_angle(gray: np.ndarray) -> float:
 
     angles = []
     for line in lines:
-        x1, y1, x2, y2 = line[0]
+        x1, y1, x2, y2 = np.ravel(line)[:4]
         if x2 - x1 == 0:
             continue  # skip vertical lines
         angle = np.degrees(np.arctan2(y2 - y1, x2 - x1))
