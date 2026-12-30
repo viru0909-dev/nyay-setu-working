@@ -3,7 +3,7 @@
 ## Pre-Integration
 
 - [ ] **Review API Documentation**
-  - [ ] Read `openapi.yaml` for complete API specification
+  - [ ] Read `api/openapi.yaml` for complete API specification
   - [ ] Check `API_ENDPOINTS_COMPREHENSIVE.md` for detailed endpoint descriptions
   - [ ] Review `API_QUICK_REFERENCE.md` for quick lookups
   - [ ] Read `API_TESTING_GUIDE.md` for testing instructions
@@ -226,7 +226,7 @@ TOKEN=$(curl -s -X POST http://localhost:8080/auth/login \
 curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/cases
 
 # Run Postman collection tests
-newman run Nyay_Setu_API_Collection.postman_collection.json \
+newman run api/Nyay_Setu_API_Collection.postman_collection.json \
   -e postman_environment.json
 ```
 
@@ -243,8 +243,8 @@ docker-compose exec db psql -U [username] -d [database]
 
 When integrating a new endpoint or feature:
 
-- [ ] Add endpoint to `openapi.yaml`
-- [ ] Add example to `Nyay_Setu_API_Collection.postman_collection.json`
+- [ ] Add endpoint to `api/openapi.yaml`
+- [ ] Add example to `api/Nyay_Setu_API_Collection.postman_collection.json`
 - [ ] Update `API_ENDPOINTS_COMPREHENSIVE.md` with details
 - [ ] Add code example to `API_TESTING_GUIDE.md`
 - [ ] Update component/service documentation
@@ -253,7 +253,7 @@ When integrating a new endpoint or feature:
 ## Testing Tools & Resources
 
 - **Postman:** API testing and documentation
-  - Import: `Nyay_Setu_API_Collection.postman_collection.json`
+  - Import: `api/Nyay_Setu_API_Collection.postman_collection.json`
   - Run tests: `newman run [collection] -e [environment]`
 
 - **cURL:** Command-line API testing
@@ -285,7 +285,7 @@ When integrating a new endpoint or feature:
 1. **Check Documentation First**
    - API_TESTING_GUIDE.md
    - API_ENDPOINTS_COMPREHENSIVE.md
-   - openapi.yaml
+   - api/openapi.yaml
 
 2. **Try Postman Collection**
    - Import and run example requests

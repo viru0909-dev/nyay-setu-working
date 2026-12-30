@@ -33,12 +33,12 @@ curl -X GET http://localhost:8080/cases \
 
 | File | Purpose | Best For |
 |------|---------|----------|
-| **openapi.yaml** | Complete API specification | Swagger/OpenAPI tools |
+| **api/openapi.yaml** | Complete API specification | Swagger/OpenAPI tools |
 | **API_TESTING_GUIDE.md** | Comprehensive testing guide | Learning to test APIs |
 | **API_ENDPOINTS_COMPREHENSIVE.md** | Detailed endpoint documentation | Finding specific endpoints |
 | **API_QUICK_REFERENCE.md** | Quick lookup by role | Quick answers |
 | **API_INTEGRATION_CHECKLIST.md** | Integration checklist | Building features |
-| **Nyay_Setu_API_Collection.postman_collection.json** | Postman collection | Interactive testing |
+| **api/Nyay_Setu_API_Collection.postman_collection.json** | Postman collection | Interactive testing |
 
 ---
 
@@ -114,7 +114,7 @@ curl -X POST http://localhost:8001/nlp/analyze \
 
 ### Method 1: Postman (Easiest)
 1. Open Postman
-2. Import `Nyay_Setu_API_Collection.postman_collection.json`
+2. Import `api/Nyay_Setu_API_Collection.postman_collection.json`
 3. Click "Login" request
 4. Click "Send"
 5. All endpoints ready to use
@@ -266,7 +266,7 @@ docker-compose ps
 - **Full Testing Guide** → [API_TESTING_GUIDE.md](API_TESTING_GUIDE.md)
 - **All Endpoints** → [API_ENDPOINTS_COMPREHENSIVE.md](API_ENDPOINTS_COMPREHENSIVE.md)
 - **Quick Lookup** → [API_QUICK_REFERENCE.md](API_QUICK_REFERENCE.md)
-- **OpenAPI Spec** → [openapi.yaml](../openapi.yaml)
+- **OpenAPI Spec** → [openapi.yaml](../api/openapi.yaml)
 - **Integration Checklist** → [API_INTEGRATION_CHECKLIST.md](API_INTEGRATION_CHECKLIST.md)
 
 ---
