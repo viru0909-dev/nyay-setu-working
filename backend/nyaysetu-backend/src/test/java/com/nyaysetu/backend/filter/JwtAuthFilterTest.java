@@ -1,8 +1,9 @@
 package com.nyaysetu.backend.filter;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.nyaysetu.backend.service.JwtService;
+import com.nyaysetu.backend.service.JwtSigningKeyService;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.HttpServletResponse;
 import org.junit.jupiter.api.AfterEach;
@@ -18,26 +19,32 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import java.security.Key;
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mock;
 
 class JwtAuthFilterTest {
 
     private JwtService jwtService;
     private UserDetailsService userDetailsService;
     private JwtAuthFilter filter;
+    private static final String TEST_KEY_ID = "test-key-1";
     private static final String TEST_SECRET_KEY = "0123456789ABCDEF0123456789ABCDEF";
 
     @BeforeEach
     void setUp() {
         SecurityContextHolder.clearContext();
 
-        jwtService = mock(JwtService.class);
-        ReflectionTestUtils.setField(jwtService, "secretKey", TEST_SECRET_KEY);
+        JwtSigningKeyService signingKeyService = new JwtSigningKeyService();
+        ReflectionTestUtils.setField(signingKeyService, "currentKeyId", TEST_KEY_ID);
+        ReflectionTestUtils.setField(signingKeyService, "currentSecret", TEST_SECRET_KEY);
+        ReflectionTestUtils.setField(signingKeyService, "previousKeys", "");
+        ReflectionTestUtils.invokeMethod(signingKeyService, "init");
+
+        jwtService = new JwtService(signingKeyService, new ObjectMapper());
 
         userDetailsService = Mockito.mock(UserDetailsService.class);
         filter = new JwtAuthFilter(jwtService, userDetailsService);
@@ -94,12 +101,15 @@ class JwtAuthFilterTest {
     @Test
     void expiredToken_shouldReturn401WithJsonMessage() throws Exception {
         // create expired token signed with the same secret
-        Key key = Keys.hmacShaKeyFor(TEST_SECRET_KEY.getBytes());
+        SecretKey key = Keys.hmacShaKeyFor(TEST_SECRET_KEY.getBytes(StandardCharsets.UTF_8));
         String expiredToken = Jwts.builder()
-                .setSubject("user@example.com")
-                .setIssuedAt(new Date(System.currentTimeMillis() - 10_000))
-                .setExpiration(new Date(System.currentTimeMillis() - 1_000))
-                .signWith(key, SignatureAlgorithm.HS256)
+                .header()
+                .keyId(TEST_KEY_ID)
+                .and()
+                .subject("user@example.com")
+                .issuedAt(new Date(System.currentTimeMillis() - 10_000))
+                .expiration(new Date(System.currentTimeMillis() - 1_000))
+                .signWith(key)
                 .compact();
 
         MockHttpServletRequest request = new MockHttpServletRequest();
